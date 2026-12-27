@@ -1,0 +1,20 @@
+name: build
+on: push
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: 8.12.1
+          cache-disabled: true
+      - run: unzip -o '*.zip' && cd aurora-visuals && gradle build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: aurora-visuals
+          path: aurora-visuals/build/libs/*.jar
